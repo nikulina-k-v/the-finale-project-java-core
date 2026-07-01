@@ -9,27 +9,32 @@ import java.time.LocalDate;
 
 import static ru.system.student.database.DataBase.FACULTIES;
 import static ru.system.student.database.DataBase.STUDENTS;
+import static ru.system.student.util.UiUtils.getYesOrNo;
+import static ru.system.student.util.UiUtils.formatStudentFullInfo;
 
 public class StudentServiceImpl implements StudentService {
+
     @Override
     public String getStudent(String seria, String number) {
         Passport passport = STUDENTS.keySet()
                 .stream()
-                .filter(student -> student.getSeria().equals(seria) && student.getName().equals(number))
+                .filter(student -> student.getSeria().equals(seria) && student.getNumber().equals(number))
                 .findFirst()
                 .orElse(null);
         if (passport == null) {
             return "Студент с такими данными отсуствует в системе! " +
                     "Перепроверьте данные и попробуйте снова!";
         }
-        return STUDENTS.get(passport).toString();
+
+        Student student = STUDENTS.get(passport);
+        return formatStudentFullInfo(passport, student);
     }
 
     @Override
     public boolean deleteStudent(String seria, String number) {
         Passport passport = STUDENTS.keySet()
                 .stream()
-                .filter(student -> student.getSeria().equals(seria) && student.getName().equals(number))
+                .filter(student -> student.getSeria().equals(seria) && student.getNumber().equals(number))
                 .findFirst()
                 .orElse(null);
         if (passport == null) {
@@ -51,7 +56,14 @@ public class StudentServiceImpl implements StudentService {
                 .findFirst()
                 .orElse(null);
         Student student = new Student(phoneNumber, eMail, address, faculty);
-        STUDENTS.put(passport, student);
-        return true;
+        System.out.println("Проверьте корректность данных:");
+        System.out.println(formatStudentFullInfo(passport, student));
+        if (getYesOrNo("Данные верны?")) {
+            STUDENTS.put(passport, student);
+            return true;
+        } else {
+            System.out.println("Запись отменена.");
+            return false;
+        }
     }
 }

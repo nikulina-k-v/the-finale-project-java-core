@@ -3,23 +3,28 @@ package ru.system.student.controller;
 import ru.system.student.dto.DeleteStudenDTO;
 import ru.system.student.dto.GetStudentDTO;
 import ru.system.student.dto.SaveStudentDTO;
-import ru.system.student.model.Student;
 import ru.system.student.service.StudentService;
 import ru.system.student.service.impl.StudentServiceImpl;
 
-import static ru.system.student.validation.StudentValidation.validateSeriaAndNumber;
+import static ru.system.student.validation.StudentValidation.validateNumber;
+import static ru.system.student.validation.StudentValidation.validateSeria;
 
 public class StudentController {
 
     StudentService studentService = new StudentServiceImpl();
 
     public String getStudent(GetStudentDTO studentDTO) {
-        String validationMessage = validateSeriaAndNumber(studentDTO.getSeria(), studentDTO.getNumber());
-        if (validationMessage == null) {
+        String validationSeriaMessage = validateSeria(studentDTO.getSeria());
+        String validationNumberMessage = validateNumber(studentDTO.getNumber());
+
+        if (validationSeriaMessage == null && validationNumberMessage == null) {
             return studentService.getStudent(studentDTO.getSeria(), studentDTO.getNumber());
-        } else {
-            return validationMessage;
         }
+        if (validationSeriaMessage != null && validationNumberMessage != null) {
+            return validationSeriaMessage + "\n\n" + validationNumberMessage;
+        }
+
+        return validationSeriaMessage != null ? validationSeriaMessage : validationNumberMessage;
     }
 
     public boolean deleteStudent(DeleteStudenDTO studentDTO) {

@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 public class DataBase {
+
     public final static Map<Passport, Student> STUDENTS = new HashMap<>();
 
     public final static List<Faculty> FACULTIES =

@@ -2,7 +2,6 @@ package ru.system.student.model;
 
 import lombok.*;
 
-
 import java.time.LocalDate;
 import java.util.Objects;
 
@@ -12,7 +11,6 @@ import java.util.Objects;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Passport {
-
 
     private String name;
     private String lastName;

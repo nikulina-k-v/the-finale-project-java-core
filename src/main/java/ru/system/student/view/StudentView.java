@@ -4,12 +4,13 @@ import ru.system.student.controller.StudentController;
 import ru.system.student.dto.DeleteStudenDTO;
 import ru.system.student.dto.GetStudentDTO;
 import ru.system.student.dto.SaveStudentDTO;
-import ru.system.student.model.Student;
 
 import java.time.LocalDate;
 import java.util.Scanner;
 
-import static ru.system.student.util.DateUtil.formatStringToDate;
+import static ru.system.student.util.DateUtils.formatStringToDate;
+import static ru.system.student.util.UiUtils.getStringValue;
+import static ru.system.student.util.UiUtils.selectFaculty;
 
 public class StudentView {
 
@@ -19,7 +20,9 @@ public class StudentView {
         System.out.println("-----------------------------------------------");
         System.out.println("1. Найти студента");
         System.out.println("2. Удалить студента");
-        System.out.println("3. Добавить студента");
+        System.out.println("3. Добавить студента \n");
+        System.out.println("Введите 0 чтобы закрыть приложение");
+        System.out.println("-----------------------------------------------");
 
         Scanner scanner = new Scanner(System.in);
         int choice = 0;
@@ -49,10 +52,11 @@ public class StudentView {
                 System.out.println("Студент успешно создан!");
                 runInterface();
             } else {
-                System.out.println("Ошибка при создании студента!");
-                System.out.println("Перепроверьте данные!");
+                System.out.println("Студент не был записан в базу.");
                 runInterface();
             }
+        } else if (choice == 0) {
+            System.out.println("Приложение закрыто.");
         } else {
             System.out.println("Введите корректные данные!");
             runInterface();
@@ -60,62 +64,47 @@ public class StudentView {
     }
 
     private static boolean saveStudent() {
-        System.out.println("Введите серию паспорта: ");
         Scanner scanner = new Scanner(System.in);
-        String seria = scanner.nextLine();
-        System.out.println("Введите номер паспорта: ");
-        scanner = new Scanner(System.in);
-        String number = scanner.nextLine();
-        System.out.println("Введите адрес: ");
-        scanner = new Scanner(System.in);
-        String address = scanner.nextLine();
-        System.out.println("Введите имя: ");
-        scanner = new Scanner(System.in);
-        String name = scanner.nextLine();
-        System.out.println("Введите фамилию: ");
-        scanner = new Scanner(System.in);
-        String lastName = scanner.nextLine();
-        System.out.println("Введите дату рождения: ");
-        scanner = new Scanner(System.in);
-        String birthDate = scanner.nextLine();
-        System.out.println("Введите место рождения: ");
+
+        String seria = getStringValue(scanner, "Введите серию паспорта (4 цифры): ", "\\d{4}");
+        String number = getStringValue(scanner, "Введите номер паспорта (6 цифр): ", "\\d{6}");
+        String address = getStringValue(scanner, "Введите адрес: ");
+        String name = getStringValue(scanner,
+                "Введите имя: ",
+                "^[A-Za-zА-Яа-яЁё]+$");
+        String lastName = getStringValue(scanner,
+                "Введите фамилию: ",
+                "^[A-Za-zА-Яа-яЁё]+$");
+        String birthDate = getStringValue(scanner,
+                "Введите дату рождения в формате гггг-ММ-дд:",
+                "^(19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$");
         LocalDate birthDateFormated = formatStringToDate(birthDate);
-        scanner = new Scanner(System.in);
-        String birthPlace = scanner.nextLine();
-        System.out.println("Введите факультет: ");
-        scanner = new Scanner(System.in);
-        String faculty = scanner.nextLine();
-        System.out.println("Введите номер телефона: ");
-        scanner = new Scanner(System.in);
-        String numberPhone = scanner.nextLine();
-        System.out.println("Введите электронную почту: ");
-        scanner = new Scanner(System.in);
-        String eMail = scanner.nextLine();
+        String birthPlace = getStringValue(scanner, "Введите место рождения: ");
+        String faculty = selectFaculty(scanner);
+        String numberPhone = getStringValue(scanner,
+                "Введите номер телефона: ",
+                "^(?:\\+7|8)?[\\s\\-(]?\\d{3}[\\s\\-)]?\\d{3}[\\s\\-]?\\d{2}[\\s\\-]?\\d{2}$");
+        String eMail = getStringValue(scanner,
+                "Введите электронную почту: ",
+                "^[a-zA-Z0-9_!#$%&'*+/=?`{|}~^.-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
 
         SaveStudentDTO saveStudentDTO = new SaveStudentDTO(name, lastName, seria,
                 number, birthDateFormated, birthPlace, faculty, numberPhone, eMail, address);
         return studentController.saveStudent(saveStudentDTO);
-
     }
 
     private static boolean deleteStudent() {
-        System.out.println("Введите серию паспорта: ");
         Scanner scanner = new Scanner(System.in);
-        String seria = scanner.nextLine();
-        System.out.println("Введите номер паспорта: ");
-        scanner = new Scanner(System.in);
-        String number = scanner.nextLine();
-        DeleteStudenDTO deleteStudenDTO= new DeleteStudenDTO(seria, number);
+        String seria = getStringValue(scanner, "Введите серию паспорта (4 цифры): ", "\\d{4}");
+        String number = getStringValue(scanner, "Введите номер паспорта (6 цифр): ", "\\d{6}");
+        DeleteStudenDTO deleteStudenDTO = new DeleteStudenDTO(seria, number);
         return studentController.deleteStudent(deleteStudenDTO);
     }
 
     private static String getStudent() {
-        System.out.println("Введите серию паспорта: ");
         Scanner scanner = new Scanner(System.in);
-        String seria = scanner.nextLine();
-        System.out.println("Введите номер паспорта: ");
-        scanner = new Scanner(System.in);
-        String number = scanner.nextLine();
+        String seria = getStringValue(scanner, "Введите серию паспорта (4 цифры): ", "\\d{4}");
+        String number = getStringValue(scanner, "Введите номер паспорта (6 цифр): ", "\\d{6}");
         GetStudentDTO getStudentDTO = new GetStudentDTO(seria, number);
         return studentController.getStudent(getStudentDTO);
     }

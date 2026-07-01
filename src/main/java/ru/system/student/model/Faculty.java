@@ -8,6 +8,7 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Faculty {
+
     private String name;
     private String phoneNumber;
     private String eMail;

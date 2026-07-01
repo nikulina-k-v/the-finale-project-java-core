@@ -12,6 +12,5 @@ import lombok.Setter;
 public class DeleteStudenDTO {
 
     private String seria;
-
     private String number;
 }
