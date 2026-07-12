@@ -3,6 +3,7 @@ package ru.system.student.util;
 import ru.system.student.database.DataBase;
 import ru.system.student.model.Passport;
 import ru.system.student.model.Student;
+import ru.system.student.view.InputField;
 
 import java.util.Scanner;
 
@@ -18,16 +19,16 @@ public class UiUtils {
         return value;
     }
 
-    public static String getStringValue(Scanner scanner, String message, String pattern) {
+    public static String getStringValue(Scanner scanner, InputField field) {
         String value;
         boolean isValid = false;
         do {
-            System.out.println(message);
+            System.out.println(field.getFieldMessage());
             value = scanner.nextLine();
-            if (value.matches(pattern)) {
+            if (value.matches(field.getFieldPattern())) {
                 isValid = true;
             } else {
-                System.out.println("Некорректный формат!");
+                System.out.println(field.getFieldErrorMessage());
             }
         } while (value.isEmpty() || !isValid);
 
@@ -39,17 +40,16 @@ public class UiUtils {
         String faculty = "";
         int facultyNumber;
         for (int i = 0; i < DataBase.FACULTIES.size(); i++) {
-            System.out.println(i + 1 + ". " + DataBase.FACULTIES.get(i).getName());
+            System.out.println(i + 1 + ". " + DataBase.FACULTIES.get(i).name());
         }
         do {
             facultyNumber = scanner.nextInt() - 1;
             //fix for \n
             scanner.nextLine();
             if (facultyNumber < DataBase.FACULTIES.size()) {
-                faculty = DataBase.FACULTIES.get(facultyNumber).getName();
+                faculty = DataBase.FACULTIES.get(facultyNumber).name();
             } else {
-                System.out.println("Выберите значе3" +
-                        "ние из списка!");
+                System.out.println("Выберите значение из списка!");
             }
         } while (faculty.isEmpty());
 
@@ -57,16 +57,16 @@ public class UiUtils {
     }
 
     public static String formatStudentFullInfo(Passport passport, Student student) {
-        return "Имя: " + passport.getName() + "\n"
-                + "Фамилия: " + passport.getLastName() + "\n"
-                + "Серия паспорта: " + passport.getSeria() + "\n"
-                + "Номер паспорта: " + passport.getNumber() + "\n"
-                + "Дата рождения: " + passport.getBirthDate() + "\n"
-                + "Место рождения: " + passport.getBirthPlace() + "\n"
-                + "Адрес: " + student.getAddress() + "\n"
-                + "Телефон: " + student.getPhoneNumber() + "\n"
-                + "E-mail: " + student.getEMail() + "\n"
-                + "Факультет: " + student.getFaculty().getName() + "\n";
+        return "Имя: " + passport.name() + "\n"
+                + "Фамилия: " + passport.lastName() + "\n"
+                + "Серия паспорта: " + passport.seria() + "\n"
+                + "Номер паспорта: " + passport.number() + "\n"
+                + "Дата рождения: " + passport.birthDate() + "\n"
+                + "Место рождения: " + passport.birthPlace() + "\n"
+                + "Адрес: " + student.address() + "\n"
+                + "Телефон: " + student.phoneNumber() + "\n"
+                + "E-mail: " + student.eMail() + "\n"
+                + "Факультет: " + student.faculty().name() + "\n";
     }
 
     public static boolean getYesOrNo(String message) {

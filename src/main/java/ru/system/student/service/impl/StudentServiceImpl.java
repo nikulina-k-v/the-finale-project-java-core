@@ -9,8 +9,8 @@ import java.time.LocalDate;
 
 import static ru.system.student.database.DataBase.FACULTIES;
 import static ru.system.student.database.DataBase.STUDENTS;
-import static ru.system.student.util.UiUtils.getYesOrNo;
 import static ru.system.student.util.UiUtils.formatStudentFullInfo;
+import static ru.system.student.util.UiUtils.getYesOrNo;
 
 public class StudentServiceImpl implements StudentService {
 
@@ -18,7 +18,7 @@ public class StudentServiceImpl implements StudentService {
     public String getStudent(String seria, String number) {
         Passport passport = STUDENTS.keySet()
                 .stream()
-                .filter(student -> student.getSeria().equals(seria) && student.getNumber().equals(number))
+                .filter(student -> student.seria().equals(seria) && student.number().equals(number))
                 .findFirst()
                 .orElse(null);
         if (passport == null) {
@@ -34,7 +34,7 @@ public class StudentServiceImpl implements StudentService {
     public boolean deleteStudent(String seria, String number) {
         Passport passport = STUDENTS.keySet()
                 .stream()
-                .filter(student -> student.getSeria().equals(seria) && student.getNumber().equals(number))
+                .filter(student -> student.seria().equals(seria) && student.number().equals(number))
                 .findFirst()
                 .orElse(null);
         if (passport == null) {
@@ -52,7 +52,7 @@ public class StudentServiceImpl implements StudentService {
         Passport passport = new Passport(name, lastName, birthDate, birthPlace, seria, number);
         Faculty faculty = FACULTIES
                 .stream()
-                .filter(facValue -> facValue.getName().equals(facultyName))
+                .filter(facValue -> facValue.name().equals(facultyName))
                 .findFirst()
                 .orElse(null);
         Student student = new Student(phoneNumber, eMail, address, faculty);
